@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everything Claude Code 完全指南 | AI Agent 性能优化系统</title>
+    <meta name="description" content="Everything Claude Code (ECC) - 16.6万+ Stars 的 AI Agent Harness 性能优化系统完整指南。48+ Agents、183+ Skills、记忆优化、持续学习、安全扫描。">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #1e1e2e;
+            --text: #334155;
+            --text-light: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            background: var(--light);
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        header .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: rgba(255,255,255,0.15);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-item .number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .stat-item .label {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+        
+        /* Nav */
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            overflow-x: auto;
+        }
+        
+        nav li {
+            padding: 1rem 1.5rem;
+        }
+        
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        /* Main */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        h2 {
+            font-size: 1.75rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+        
+        h3 {
+            font-size: 1.25rem;
+            color: var(--dark);
+            margin: 2rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        
+        /* Lists */
+        ul, ol {
+            margin: 1rem 0 1rem 1.5rem;
+        }
+        
+        li {
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+        
+        /* Code blocks */
+        pre {
+            background: var(--code-bg);
+            color: #cdd6f4;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        code {
+            font-family: 'Fira Code', 'JetBrains Mono', monospace;
+            background: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+        }
+        
+        pre code {
+            background: transparent;
+            padding: 0;
+        }
+        
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .card {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .card h4 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        
+        /* Feature badges */
+        .badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .badge.green { background: var(--secondary); }
+        .badge.orange { background: var(--accent); }
+        
+        /* Quote */
+        blockquote {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+        
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        th {
+            background: var(--light);
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        tr:hover td {
+            background: #f8fafc;
+        }
+        
+        /* Links */
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+        }
+        
+        .toc {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .toc h4 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .toc ul {
+            list-style: none;
+            margin: 0;
+        }
+        
+        .toc li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .toc a {
+            color: var(--text);
+        }
+        
+        .toc a:hover {
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.75rem; }
+            section { padding: 1.5rem; }
+            .stats { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Everything Claude Code</h1>
+        <p class="subtitle">AI Agent Harness 性能优化系统 | 16.6万+ Stars</p>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="number">166K+</span>
+                <span class="label">Stars</span>
+            </div>
+            <div class="stat-item">
+                <span class="number">25.7K+</span>
+                <span class="label">Forks</span>
+            </div>
+            <div class="stat-item">
+                <span class="number">170+</span>
+                <span class="label">Contributors</span>
+            </div>
+            <div class="stat-item">
+                <span class="number">12+</span>
+                <span class="label">语言生态</span>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#intro">简介</a></li>
+            <li><a href="#features">核心特性</a></li>
+            <li><a href="#install">安装</a></li>
+            <li><a href="#structure">目录结构</a></li>
+            <li><a href="#versions">版本更新</a></li>
+            <li><a href="#tips">使用技巧</a></li>
+            <li><a href="#resources">资源</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <section id="intro">
+            <h2>项目简介</h2>
+            <p><strong>Everything Claude Code</strong>（简称 ECC）是由 <span style="color:var(--primary)">Anthropic Hackathon 获奖者</span>打造的<strong>性能优化系统</strong>，被誉为"不只是配置文件"的完整解决方案。</p>
+            <p>经过 10+ 个月的日常使用打磨，将顶级开发者的最佳实践封装为即插即用的模块，让任何人都能获得经过生产级验证的 AI 辅助开发体验。</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h4>🏆 背景</h4>
+                    <p>来自 Anthropic Hackathon 获奖者的个人配置包</p>
+                </div>
+                <div class="card">
+                    <h4>🎯 定位</h4>
+                    <p>AI Agent Harness 的性能优化系统</p>
+                </div>
+                <div class="card">
+                    <h4>🌍 平台</h4>
+                    <p>Claude Code、Codex、Cursor、OpenCode、Gemini</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="features">
+            <h2>核心特性</h2>
+            
+            <h3>🤖 48+ 代理 Agents</h3>
+            <p>预置的生产级代理，覆盖编码、审查、调试、安全扫描等场景。</p>
+            
+            <h3>🛠️ 183+ 技能 Skills</h3>
+            <p>即插即用的技能模块，支持深度学习、Web 开发、文档生成等。</p>
+            
+            <h3>💾 记忆优化 Memory</h3>
+            <p>Hooks 自动保存/加载跨会话上下文，解决长对话记忆衰减问题。</p>
+            
+            <h3>📚 持续学习 Continuous Learning</h3>
+            <p>自动从会话中提取模式，转化为可复用的技能。</p>
+            
+            <h3>🛡️ 安全扫描 AgentShield</h3>
+            <p>红队/蓝队/审计三轮对抗分析，保障 Agent 配置安全。</p>
+            
+            <h3>🔍 研究优先开发 Research-First</h3>
+            <p>基于文档优先的开发模式，减少幻觉和错误。</p>
+            
+            <div style="margin-top: 1.5rem;">
+                <span class="badge green">Token 优化</span>
+                <span class="badge">模型选择</span>
+                <span class="badge">系统提示精简</span>
+                <span class="badge">后台处理</span>
+                <span class="badge green">记忆持久化</span>
+                <span class="badge orange">并行化</span>
+                <span class="badge">Git Worktrees</span>
+            </div>
+        </section>
+        
+        <section id="install">
+            <h2>快速安装</h2>
+            
+            <h3>方式一：Claude Code 插件市场（推荐）</h3>
+            <pre># 添加市场
+/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+
+# 安装插件
+/plugin install everything-claude-code@everything-claude-code</pre>
+            
+            <h3>方式二：手动安装</h3>
+            <pre># 克隆仓库
+git clone https://github.com/affaan-m/everything-claude-code.git
+cd everything-claude-code
+
+# 复制配置到全局
+cp -r .claude/* ~/.claude/
+
+# 或复制到当前项目
+cp -r .claude ./</pre>
+            
+            <h3>方式三：添加到 settings.json</h3>
+            <pre>{
+  "extraKnownMarketplaces": {
+    "everything-claude-code": {
+      "source": {
+        "source": "github",
+        "repo": "affaan-m/everything-claude-code"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "everything-claude-code@everything-claude-code": true
+  }
+}</pre>
+        </section>
+        
+        <section id="structure">
+            <h2>核心目录结构</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>目录</th>
+                        <th>说明</th>
+                        <th>数量</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>.agents/</code></td>
+                        <td>子代理定义和提示词</td>
+                        <td>48+</td>
+                    </tr>
+                    <tr>
+                        <td><code>.claude/</code></td>
+                        <td>Claude Code 主配置</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><code>agents/</code></td>
+                        <td>代理描述和规则</td>
+                        <td>48+</td>
+                    </tr>
+                    <tr>
+                        <td><code>commands/</code></td>
+                        <td>命令实现</td>
+                        <td>48+</td>
+                    </tr>
+                    <tr>
+                        <td><code>hooks/</code></td>
+                        <td>会话生命周期钩子</td>
+                        <td>8+</td>
+                    </tr>
+                    <tr>
+                        <td><code>skills/</code></td>
+                        <td>技能模块</td>
+                        <td>183+</td>
+                    </tr>
+                    <tr>
+                        <td><code>rules/</code></td>
+                        <td>多语言编码规范</td>
+                        <td>34+</td>
+                    </tr>
+                    <tr>
+                        <td><code>mcp-configs/</code></td>
+                        <td>MCP 服务器配置</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="versions">
+            <h2>主要版本更新</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>版本</th>
+                        <th>时间</th>
+                        <th>更新内容</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>v1.10.0</code></td>
+                        <td>2026.04</td>
+                        <td>Dashboard GUI、ECC 2.0 Alpha、Operator 工作流扩展</td>
+                    </tr>
+                    <tr>
+                        <td><code>v1.9.0</code></td>
+                        <td>2026.03</td>
+                        <td>选择性安装、10语言覆盖、SQLite 状态存储</td>
+                    </tr>
+                    <tr>
+                        <td><code>v1.8.0</code></td>
+                        <td>2026.03</td>
+                        <td>Harness 性能系统、Hook 可靠性重构</td>
+                    </tr>
+                    <tr>
+                        <td><code>v1.7.0</code></td>
+                        <td>2026.02</td>
+                        <td>Codex 支持、演示文稿构建器</td>
+                    </tr>
+                    <tr>
+                        <td><code>v1.6.0</code></td>
+                        <td>2026.02</td>
+                        <td>Codex CLI、AgentShield、GitHub Marketplace</td>
+                    </tr>
+                    <tr>
+                        <td><code>v1.4.0</code></td>
+                        <td>2026.02</td>
+                        <td>交互式安装向导、PM2、多语言规则</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="tips">
+            <h2>使用技巧</h2>
+            
+            <h3>令牌优化 Token Optimization</h3>
+            <ul>
+                <li><strong>模型选择</strong> — 按需选择合适的模型</li>
+                <li><strong>系统提示精简</strong> — 移除冗余指令</li>
+                <li><strong>后台处理</strong> — 异步任务减少阻塞</li>
+            </ul>
+            
+            <h3>记忆持久化</h3>
+            <ul>
+                <li><strong>SessionStart Hook</strong> — 加载历史上下文</li>
+                <li><strong>SessionEnd Hook</strong> — 保存会话摘要</li>
+                <li><strong>PreCompact + Stop</strong> — 跨会话记忆持久化模式</li>
+            </ul>
+            
+            <h3>并行化</h3>
+            <ul>
+                <li><strong>Git Worktrees</strong> — 多分支并行开发</li>
+                <li><strong>Cascade Method</strong> — 级联调用优化</li>
+                <li><strong>多实例扩展</strong> — 高并发场景</li>
+            </ul>
+            
+            <blockquote>
+                最被低估的技术 insight：<strong>PreCompact + Stop + SessionStart</strong> 三件套组合 —— 这是官方文档几乎没提的跨会话记忆持久化模式。
+            </blockquote>
+        </section>
+        
+        <section id="resources">
+            <h2>相关资源</h2>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h4>📖 官网</h4>
+                    <p><a href="https://ecc.tools" target="_blank">https://ecc.tools</a></p>
+                </div>
+                <div class="card">
+                    <h4>🐙 GitHub</h4>
+                    <p><a href="https://github.com/affaan-m/everything-claude-code" target="_blank">github.com/affaan-m/everything-claude-code</a></p>
+                </div>
+                <div class="card">
+                    <h4>📦 npm</h4>
+                    <p><a href="https://www.npmjs.com/package/ecc-universal" target="_blank">ecc-universal</a></p>
+                </div>
+                <div class="card">
+                    <h4>🖥️ Dashboard</h4>
+                    <p><code>python3 ecc_dashboard.py</code></p>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>总结</h2>
+            <blockquote>
+                Everything Claude Code 不仅仅是一套配置文件，而是一个完整的 <strong>AI Agent 性能优化生态系统</strong>。它将顶级开发者的最佳实践封装为即插即用的模块，让任何人都能获得经过生产级验证的 AI 辅助开发体验。
+            </blockquote>
+            <p style="text-align: center; color: var(--text-light); margin-top: 2rem;">
+                — 完 —<br>
+                <small>Created with ❤️ by Everything Claude Code</small>
+            </p>
+        </section>
+    </main>
+    
+    <footer>
+        <p>Everything Claude Code 完全指南</p>
+        <p>AI Agent Harness 性能优化系统 | 16.6万+ Stars</p>
+        <p style="margin-top: 1rem;">
+            <a href="https://github.com/affaan-m/everything-claude-code" target="_blank">GitHub</a> · 
+            <a href="https://ecc.tools" target="_blank">官网</a> · 
+            <a href="https://www.npmjs.com/package/ecc-universal" target="_blank">npm</a>
+        </p>
+        <p style="margin-top: 2rem; opacity: 0.6; font-size: 0.875rem;">
+            MIT License · © 2026 Everything Claude Code
+        </p>
+    </footer>
+</body>
+</html>
