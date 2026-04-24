@@ -21,9 +21,7 @@ Everything Claude Code（简称 ECC）是由 **Anthropic Hackathon 获奖者**�
 
 ## 在线教程
 
-查看完整教程: https://your-username.github.io/claude-for-everything
-
-(替换为实际的 Vercel 部署 URL)
+查看完整教程: https://claude-for-everything.vercel.app
 
 ## License
 
